@@ -1,0 +1,14 @@
+{
+  "name": "agent-protocols",
+  "description": "Evidence-first agent protocols, tools and review agents collected from Nan0pk's repositories.",
+  "owner": {
+    "name": "Nan0pk"
+  },
+  "plugins": [
+    {
+      "name": "agent-protocols",
+      "source": "./",
+      "description": "Independent reviewer, forensic auditor and cold verifier agents; skills for simplest-thing, honest reporting, multi-agent handoff, and adopting the Agent-Protocols kit."
+    }
+  ]
+}

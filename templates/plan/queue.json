@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "plan_id": "EXAMPLE-PLAN-1",
+  "description": "Ordered, self-verifying work queue. Progress is derived by running each step's acceptance check, never by reading a status line. One step is one pull request. Copy to docs/plan/queue.json and replace the example steps.",
+  "baseline_commit": "<short SHA the plan was written against>",
+  "phases": [
+    {
+      "id": "A",
+      "title": "Make the project checkable",
+      "goal": "Every later step can be proven done by a command, not by a sentence."
+    }
+  ],
+  "acceptance_kinds": {
+    "pytest": "targets are pytest node ids; the step is complete when all pass",
+    "artifact": "targets are repo-relative paths; the step is complete when all exist and parse as valid JSON where the suffix is .json",
+    "command": "targets are shell commands; the step is complete when all exit zero"
+  },
+  "steps": [
+    {
+      "id": "S00",
+      "phase": "A",
+      "title": "Plan scaffolding and the status tool",
+      "doc": "docs/plan/steps/S00.md",
+      "detail": "full",
+      "depends_on": [],
+      "acceptance": {
+        "kind": "artifact",
+        "targets": ["docs/plan/queue.json", "docs/plan/steps/S00.md"]
+      }
+    },
+    {
+      "id": "S01",
+      "phase": "A",
+      "title": "Example: a step proven by a command",
+      "doc": "docs/plan/steps/S01.md",
+      "detail": "stub",
+      "depends_on": ["S00"],
+      "acceptance": {
+        "kind": "command",
+        "targets": ["test -f CHANGELOG.md"]
+      }
+    }
+  ]
+}
