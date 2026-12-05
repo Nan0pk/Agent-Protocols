@@ -1,0 +1,9 @@
+{
+  "name": "agent-protocols",
+  "version": "0.1.0",
+  "description": "Review, verification and coordination agents plus skills for evidence-first agent work: an independent reviewer, a forensic auditor, a cold verifier, simplest-thing, honest reporting, multi-agent handoff, and a kit to adopt it all in a repository.",
+  "author": { "name": "Nan0pk" },
+  "repository": "https://github.com/Nan0pk/Agent-Protocols",
+  "license": "Apache-2.0",
+  "keywords": ["agents", "review", "verification", "coordination", "evidence", "ci"]
+}

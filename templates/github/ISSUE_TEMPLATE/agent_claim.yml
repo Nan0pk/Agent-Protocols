@@ -1,0 +1,92 @@
+# Copy to .github/ISSUE_TEMPLATE/agent_claim.yml. Protocol: protocols/04-coordination.md
+name: Agent work claim
+description: Coordinate temporary ownership of a bounded work surface between concurrent workers.
+title: "[agent-claim] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue coordinates workers only. It does not change the plan, priority, completion state, evidence or review requirements. Read the coordination protocol and AGENTS.md before using it.
+
+  - type: input
+    id: work
+    attributes:
+      label: Canonical work
+      description: Plan step, package or other owner-authorised work this claim belongs to. Name it in words, then its code.
+      placeholder: "faces to clustering only (S11)"
+    validations:
+      required: true
+
+  - type: input
+    id: worker
+    attributes:
+      label: Worker/session
+      description: Identify the worker and session so another agent can distinguish it.
+      placeholder: claude-code:session-42
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      options:
+        - builder
+        - reviewer
+        - coordinator
+        - verifier
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Bounded scope
+      description: The exact subsystem/files you expect to touch, and what you are not claiming.
+      placeholder: "Working on the export command and its tests; not touching the importer."
+    validations:
+      required: true
+
+  - type: input
+    id: branch
+    attributes:
+      label: Branch or pull request
+      description: Fill in when known; update the issue when it changes.
+      placeholder: work/20261205-example or #123
+
+  - type: dropdown
+    id: state
+    attributes:
+      label: Coordination state
+      options:
+        - working
+        - review-ready
+        - reviewing
+        - fix-required
+        - merge-ready
+        - blocked
+        - handed-off
+        - finished
+    validations:
+      required: true
+
+  - type: input
+    id: lease
+    attributes:
+      label: Lease expiry (UTC)
+      description: When you expect this claim to stop being refreshed. Expiry alone never authorises overwriting work.
+      placeholder: 2026-12-05T18:00:00Z
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Coordination checks
+      options:
+        - label: I checked the current plan, open claims, pull requests, recent branches/commits and overlapping review activity before claiming this work.
+          required: true
+        - label: I understand a stale claim is not proof the work is abandoned; takeover requires checking the branch/PR/activity first.
+          required: true
+        - label: This issue is coordination metadata only and cannot prove any work complete.
+          required: true
