@@ -32,7 +32,7 @@ run, not by status lines anyone can write.
 | `tools/path_safety.py` | Path containment helpers that fail closed: safe names, strictly-under checks, symlink and reparse-point rejection, safe copy. |
 | `tools/complexity_gate/` | Decides whether a prompt needs a stronger model. Security, data-loss and broad-scope prompts always escalate. Includes 162 labelled prompts and a calibration script. |
 
-Each tool has `--help`. Examples:
+The command-line Python tools accept `--help`. `path_safety.py` is an importable helper, not a command-line tool. The shell scripts document their invocation in their headers: `start-work.sh` treats its arguments as a task description, and `finish-work.sh` accepts `--dry-run` or a commit message. Do not pass `--help` to these scripts: it is not a help flag and could be treated as work to publish. Examples:
 
 ```bash
 python3 tools/plan_status.py --root /path/to/project
