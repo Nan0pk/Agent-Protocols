@@ -13,7 +13,6 @@ run, not by status lines anyone can write.
 
 | Folder | What it holds |
 |---|---|
-| [handoff/](handoff/) | **Start here to carry on work in the nine repositories**: a self-checking task queue (fixes, CI hardening, housekeeping), a brief per repository, environment setup for any agent, and what needs the owner |
 | [LESSONS.md](LESSONS.md) | About 35 lessons from real incidents: what happened, the rule it led to, and which file here enforces it |
 | [protocols/](protocols/) | The rules, one topic per file: [constitution](protocols/01-constitution.md), [evidence](protocols/02-evidence.md), [review and merge](protocols/03-review-and-merge.md), [coordination](protocols/04-coordination.md), [research and decisions](protocols/05-research-and-decisions.md), [human interface](protocols/06-human-interface.md), [CI trust](protocols/07-ci-trust.md), [work queue](protocols/08-work-queue.md) |
 | [tools/](tools/) | Standalone scripts (Python standard library, bash) — see below |
@@ -71,11 +70,11 @@ pip install pytest ruff shellcheck-py
 ```
 
 ```bash
-ruff check tools tests handoff && shellcheck tools/*.sh handoff/*.sh && python3 -m pytest -q
+ruff check tools tests && shellcheck tools/*.sh && python3 -m pytest -q
 ```
 
 ```bash
-python3 tools/audit_ci_trust.py && python3 tools/audit_status_claims.py --docs protocols --docs handoff && python3 tools/check_no_self_merge.py && python3 tools/complexity_gate/calibrate_gate.py --split test
+python3 tools/audit_ci_trust.py && python3 tools/audit_status_claims.py --docs protocols && python3 tools/check_no_self_merge.py && python3 tools/complexity_gate/calibrate_gate.py --split test
 ```
 
 ## Adding a lesson or tool
